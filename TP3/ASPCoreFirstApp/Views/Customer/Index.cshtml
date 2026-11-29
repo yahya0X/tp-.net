@@ -1,0 +1,33 @@
+@model IEnumerable<ASPCoreFirstApp.ViewModels.CustomerListItem>
+
+@{
+    ViewData["Title"] = "Clients";
+}
+
+<h2>Liste des clients</h2>
+
+<p>
+    <a asp-action="Create">Ajouter un client</a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Nom</th>
+            <th>Email</th>
+            <th>Abonnement</th>
+            <th>Remise</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Name</td>
+                <td>@item.Email</td>
+                <td>@item.MembershipName</td>
+                <td>@item.DiscountPercent %</td>
+            </tr>
+        }
+    </tbody>
+</table>

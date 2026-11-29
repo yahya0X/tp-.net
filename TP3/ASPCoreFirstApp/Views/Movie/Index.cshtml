@@ -1,0 +1,148 @@
+@model ASPCoreFirstApp.ViewModels.PaginatedList<ASPCoreFirstApp.Models.Movie>
+
+@{
+    ViewData["Title"] = "Liste des Films";
+    var sort = ViewData["CurrentSort"] as string;
+}
+
+<style>
+    .movie-table {
+        width: 60%;
+        margin: 30px auto;
+        border-collapse: collapse;
+    }
+    .movie-table th {
+        text-align: left;
+        padding: 10px 15px;
+        font-size: 13px;
+    }
+    .movie-table td {
+        padding: 18px 15px;
+        vertical-align: middle;
+    }
+    .movie-table tbody tr:nth-child(odd) {
+        background-color: #f0f0f0;
+    }
+    .movie-table tbody tr {
+        border-bottom: 1px solid #ddd;
+    }
+    .thumb {
+        width: 50px;
+        height: 60px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        object-fit: cover;
+        display: block;
+    }
+    .page-title {
+        width: 60%;
+        margin: 20px auto 0;
+    }
+    .pager {
+        width: 60%;
+        margin: 0 auto 30px;
+        display: flex;
+        gap: 20px;
+        align-items: center;
+    }
+    .pager .disabled {
+        color: #999;
+    }
+    .pager .page-size {
+        margin-left: auto;
+    }
+</style>
+
+<h4 class="page-title">Liste des Films</h4>
+<p class="page-title"><a asp-action="Create">Ajouter un film</a></p>
+
+<table class="movie-table">
+    <thead>
+        <tr>
+            <th>
+                <a asp-action="Index" asp-route-sortOrder="@ViewData["IdSort"]" asp-route-pageSize="@Model.PageSize">ID</a>
+                @(sort == "id" ? "▲" : sort == "id_desc" ? "▼" : "")
+            </th>
+            <th>
+                <a asp-action="Index" asp-route-sortOrder="@ViewData["NameSort"]" asp-route-pageSize="@Model.PageSize">Nom</a>
+                @(sort == "name" ? "▲" : sort == "name_desc" ? "▼" : "")
+            </th>
+            <th>
+                <a asp-action="Index" asp-route-sortOrder="@ViewData["GenreSort"]" asp-route-pageSize="@Model.PageSize">Genre</a>
+                @(sort == "genre" ? "▲" : sort == "genre_desc" ? "▼" : "")
+            </th>
+            <th>Disponible</th>
+            <th>Image</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var movie in Model)
+        {
+            <tr>
+                <td>@movie.Id</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@movie.Id">@movie.Name</a>
+                </td>
+                <td>@movie.Genre?.Name</td>
+                <td>@(movie.IsAvailable ? "Oui" : "Non")</td>
+                <td>
+                    @if (!string.IsNullOrEmpty(movie.ImageUrl))
+                    {
+                        <img class="thumb" src="@movie.ImageUrl" alt="@movie.Name" />
+                    }
+                    else
+                    {
+                        <div class="thumb"></div>
+                    }
+                </td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@movie.Id">Modifier</a> |
+                    <a asp-action="Delete" asp-route-id="@movie.Id">Supprimer</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@if (Model.Count == 0)
+{
+    <p class="page-title">Aucun film pour le moment.</p>
+}
+
+<div class="pager">
+    @if (Model.HasPreviousPage)
+    {
+        <a asp-action="Index" asp-route-sortOrder="@sort" asp-route-page="@(Model.PageIndex - 1)" asp-route-pageSize="@Model.PageSize">&laquo; Précédent</a>
+    }
+    else
+    {
+        <span class="disabled">&laquo; Précédent</span>
+    }
+
+    <span>Page @Model.PageIndex sur @Model.TotalPages</span>
+
+    @if (Model.HasNextPage)
+    {
+        <a asp-action="Index" asp-route-sortOrder="@sort" asp-route-page="@(Model.PageIndex + 1)" asp-route-pageSize="@Model.PageSize">Suivant &raquo;</a>
+    }
+    else
+    {
+        <span class="disabled">Suivant &raquo;</span>
+    }
+
+    <span class="page-size">
+        Par page :
+        @foreach (var size in new[] { 5, 10, 20 })
+        {
+            if (size == Model.PageSize)
+            {
+                <strong>@size</strong>
+            }
+            else
+            {
+                <a asp-action="Index" asp-route-sortOrder="@sort" asp-route-pageSize="@size">@size</a>
+            }
+        }
+    </span>
+</div>

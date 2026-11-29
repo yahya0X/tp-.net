@@ -1,0 +1,64 @@
+@model ASPCoreFirstApp.ViewModels.MovieCustomerViewModel
+
+<style>
+    .details-wrapper {
+        width: 60%;
+        margin: 30px auto;
+    }
+
+    .details-row {
+        display: flex;
+        gap: 20px;
+        align-items: flex-start;
+    }
+
+    .poster {
+        width: 200px;
+        height: 280px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        font-size: 12px;
+        padding: 4px;
+        object-fit: cover;
+    }
+
+    .info-card {
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        padding: 10px 15px;
+        min-width: 250px;
+    }
+
+        .info-card p {
+            margin: 4px 0;
+        }
+</style>
+
+<div class="details-wrapper">
+    <h4>Détails du Film</h4>
+
+    <div class="details-row">
+        @if (!string.IsNullOrEmpty(Model.Movie.ImageUrl))
+        {
+            <img class="poster" src="@Model.Movie.ImageUrl" alt="@Model.Movie.Name" />
+        }
+        else
+        {
+            <div class="poster">@Model.Movie.Name</div>
+        }
+
+        <div class="info-card">
+            <p><strong>ID :</strong> @Model.Movie.Id</p>
+            <p><strong>Nom :</strong> @Model.Movie.Name</p>
+        </div>
+    </div>
+
+    <h5 style="margin-top: 30px;">Clients ayant réservé ce film :</h5>
+    <ul>
+        @foreach (var customer in Model.Customers)
+        {
+            <li>@customer.Name</li>
+        }
+    </ul>
+
+</div>

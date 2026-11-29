@@ -1,0 +1,22 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userprefs
+
+# Build output
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+
+# Logs and misc
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Databases
+*.db
+*.db-shm
+*.db-wal
